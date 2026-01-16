@@ -106,7 +106,10 @@ class MIDICallbacks: public BLEServerCallbacks {
 
 void setup() {
   Serial.begin(115200);
-  
+
+  // Initialize random number generator with hardware RNG for better randomness
+  randomSeed(esp_random());
+
   // Touch setup
   mySpi.begin(XPT2046_CLK, XPT2046_MISO, XPT2046_MOSI, XPT2046_CS);
   ts.begin(mySpi);
